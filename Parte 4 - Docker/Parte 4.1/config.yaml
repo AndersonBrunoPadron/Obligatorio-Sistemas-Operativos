@@ -1,0 +1,4 @@
+bind-addr: 0.0.0.0:8080
+auth: none # Opcional, puedes configurar contraseña o token aquí
+password: ""
+cert: false

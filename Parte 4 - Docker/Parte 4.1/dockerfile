@@ -1,0 +1,32 @@
+# Imagen base
+FROM ubuntu:20.04
+ 
+# Configuración del entorno
+ENV DEBIAN_FRONTEND=noninteractive
+ 
+# Instalar dependencias
+RUN apt-get update && apt-get install -y \
+    curl \
+    software-properties-common \
+    apt-transport-https \
+    ca-certificates \
+    gnupg \
+    && apt-get clean
+ 
+# Descargar e instalar code-server
+RUN curl -fsSL https://code-server.dev/install.sh | sh
+ 
+# Crear directorio para configuraciones
+RUN mkdir -p /home/coder/.config/code-server
+ 
+# Copiar configuración predeterminada
+COPY config.yaml /home/coder/.config/code-server/config.yaml
+ 
+# Cambiar permisos
+RUN chown -R root:root /home/coder/.config
+ 
+# Exponer el puerto
+EXPOSE 8080
+ 
+# Comando para iniciar code-server
+CMD ["code-server"]
